@@ -1,0 +1,15 @@
+{
+  "dataset_name": "roneneldan/TinyStories",
+  "dataset_text_field": "text",
+  "use_existing_validation_split": true,
+  "validation_split_ratio_if_missing": 0.02,
+  "random_seed": 42,
+  "max_sequence_length": 256,
+  "batch_size": 16,
+  "train_limit": 50000,
+  "validation_limit": 5000,
+  "normalize_whitespace": true,
+  "sample_preview_count": 3,
+  "raw_cache_dir": "data/raw/hf_cache",
+  "processed_output_dir": "data/processed/tinystories_phase1"
+}

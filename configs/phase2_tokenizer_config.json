@@ -1,0 +1,27 @@
+{
+  "train_text_path": "data/processed/tinystories_phase1/train.txt",
+  "validation_text_path": "data/processed/tinystories_phase1/validation.txt",
+  "tokenizer_experiments": [
+    {
+      "name": "bpe_4k",
+      "vocab_size": 4000,
+      "output_dir": "artifacts/tokenizers/bpe_4k"
+    },
+    {
+      "name": "bpe_8k",
+      "vocab_size": 8000,
+      "output_dir": "artifacts/tokenizers/bpe_8k"
+    }
+  ],
+  "special_tokens": [
+    "[UNK]",
+    "[BOS]",
+    "[EOS]",
+    "[PAD]"
+  ],
+  "min_frequency": 2,
+  "sample_story_count_for_comparison": 200,
+  "selected_baseline_name": "bpe_4k",
+  "comparison_report_path": "docs/experiments/phase-2-tokenizer-comparison.json",
+  "tokenized_output_root": "data/tokenized"
+}

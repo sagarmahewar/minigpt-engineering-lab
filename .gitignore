@@ -1,0 +1,13 @@
+.DS_Store
+.venv/
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# Local data and generated artifacts
+data/raw/hf_cache/
+data/processed/
+data/tokenized/
+artifacts/
+checkpoints/
+experiments/
