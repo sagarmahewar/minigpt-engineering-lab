@@ -146,3 +146,21 @@ Show compact training summary:
 ```bash
 python scripts/evaluate_training.py
 ```
+
+## Phase 5 inference and generation
+
+Single prompt:
+
+```bash
+python scripts/generate_text.py \
+  --prompt "Once upon a time, there was a little robot who wanted to" \
+  --max-new-tokens 100 \
+  --temperature 0.8 \
+  --top-k 40
+```
+
+Interactive:
+
+```bash
+python scripts/generate_text.py --interactive
+```

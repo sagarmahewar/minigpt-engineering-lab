@@ -15,9 +15,9 @@ def perplexity_from_loss(loss_value: float) -> float:
     dataset and tokenization.
     """
 
-    # Protect against overflow in pathological cases.
-    clipped = min(loss_value, 20.0)
-    return float(math.exp(clipped))
+    # Perplexity is defined as exp(cross_entropy_loss).
+    # We keep this exact to avoid reporting inconsistencies.
+    return float(math.exp(loss_value))
 
 
 def now_seconds() -> float:
