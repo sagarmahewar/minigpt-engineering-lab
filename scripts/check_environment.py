@@ -9,6 +9,7 @@ from pathlib import Path
 
 
 def _run(command: list[str]) -> str:
+    """Run a shell command and return text output (or readable error string)."""
     try:
         return subprocess.check_output(command, text=True).strip()
     except Exception as exc:
@@ -16,6 +17,7 @@ def _run(command: list[str]) -> str:
 
 
 def _package_version(package_name: str) -> str:
+    """Return installed package version or a NOT_INSTALLED marker."""
     try:
         module = __import__(package_name)
         return str(getattr(module, "__version__", "unknown"))
@@ -24,6 +26,7 @@ def _package_version(package_name: str) -> str:
 
 
 def main() -> None:
+    """Print an environment snapshot used in project setup reports."""
     project_root = Path(__file__).resolve().parents[1]
     disk = shutil.disk_usage(project_root)
 

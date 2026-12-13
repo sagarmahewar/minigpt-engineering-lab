@@ -8,6 +8,12 @@ from typing import Any
 
 @dataclass(frozen=True)
 class GPTModelConfig:
+    """Configuration for the Phase 3 decoder-only GPT architecture.
+
+    Core constraints enforced here keep model shapes valid, especially:
+    embedding_dim % num_heads == 0.
+    """
+
     vocab_size: int
     max_context_length: int
     embedding_dim: int
@@ -19,6 +25,7 @@ class GPTModelConfig:
     tie_weights: bool = True
 
     def __post_init__(self) -> None:
+        """Validate configuration early so invalid setups fail fast."""
         if self.vocab_size <= 0:
             raise ValueError("vocab_size must be > 0")
         if self.max_context_length <= 0:
@@ -40,15 +47,18 @@ class GPTModelConfig:
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "GPTModelConfig":
+        """Construct config from a dictionary (typically parsed JSON)."""
         return cls(**data)
 
     @classmethod
     def from_json_file(cls, path: str | Path) -> "GPTModelConfig":
+        """Load config from JSON file."""
         cfg_path = Path(path)
         data = json.loads(cfg_path.read_text(encoding="utf-8"))
         return cls.from_dict(data)
 
     def to_dict(self) -> dict[str, Any]:
+        """Convert config to a plain dictionary for logging/reporting."""
         return {
             "vocab_size": self.vocab_size,
             "max_context_length": self.max_context_length,

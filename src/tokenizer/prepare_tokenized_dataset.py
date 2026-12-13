@@ -11,10 +11,12 @@ from src.tokenizer.tokenizer_utils import encode, load_tokenizer, read_story_lin
 
 
 def load_config(config_path: Path) -> dict[str, Any]:
+    """Load Phase 2 tokenizer config."""
     return json.loads(config_path.read_text(encoding="utf-8"))
 
 
 def resolve_selected_tokenizer_path(config: dict[str, Any], project_root: Path) -> Path:
+    """Resolve tokenizer.json for the configured baseline tokenizer."""
     selected_name = config["selected_baseline_name"]
     for experiment in config["tokenizer_experiments"]:
         if experiment["name"] == selected_name:
@@ -23,12 +25,20 @@ def resolve_selected_tokenizer_path(config: dict[str, Any], project_root: Path) 
 
 
 def tokenize_stories(stories: list[str], tokenizer) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Tokenize stories while preserving exact story boundaries.
+
+    Returns:
+      token_ids_flat: all story token IDs concatenated
+      story_start_indices: where each story begins in token_ids_flat
+      story_lengths: token count per story
+    """
     story_lengths: list[int] = []
     flat_token_ids: list[int] = []
     start_indices: list[int] = []
     cursor = 0
 
     for story in stories:
+        # add_special_tokens=True means each story gets [BOS] ... [EOS].
         token_ids = encode(story, tokenizer, add_special_tokens=True)
         start_indices.append(cursor)
         story_lengths.append(len(token_ids))
@@ -43,6 +53,7 @@ def tokenize_stories(stories: list[str], tokenizer) -> tuple[np.ndarray, np.ndar
 
 
 def compute_length_stats(story_lengths: np.ndarray) -> dict[str, float | int]:
+    """Compute sequence-length stats on tokenized stories."""
     if story_lengths.size == 0:
         raise ValueError("No tokenized stories found.")
     return {
@@ -62,6 +73,7 @@ def write_npz(
     story_start_indices: np.ndarray,
     story_lengths: np.ndarray,
 ) -> None:
+    """Store tokenized arrays as compressed .npz for fast later loading."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
         output_path,
@@ -72,6 +84,11 @@ def write_npz(
 
 
 def verify_integrity(token_ids_flat: np.ndarray, story_start_indices: np.ndarray, story_lengths: np.ndarray) -> None:
+    """Validate boundary arrays before writing output files.
+
+    These checks prevent subtle corruption such as overlapping/overflowing story
+    boundaries or mismatch between flat IDs and per-story lengths.
+    """
     if len(story_start_indices) != len(story_lengths):
         raise ValueError("story_start_indices and story_lengths must have same length.")
     if len(story_lengths) == 0:
@@ -93,6 +110,7 @@ def tokenize_split(
     output_dir: Path,
     split_name: str,
 ) -> dict[str, Any]:
+    """Tokenize one split (train or validation) and return summary stats."""
     tokenizer = load_tokenizer(tokenizer_path)
     stories = read_story_lines(stories_path)
 
@@ -104,6 +122,7 @@ def tokenize_split(
 
     char_counts = np.asarray([len(x) for x in stories], dtype=np.int64)
     stats = compute_length_stats(story_lengths)
+    # char_to_token_ratio gives a practical compression view for the split.
     stats["char_to_token_ratio"] = float(char_counts.sum() / story_lengths.sum())
     stats["mean_story_chars"] = float(mean(char_counts.tolist()))
     stats["npz_path"] = str(npz_path)
@@ -111,6 +130,7 @@ def tokenize_split(
 
 
 def prepare_tokenized_dataset(config_path: str) -> dict[str, Any]:
+    """Tokenize train and validation corpora with the selected baseline tokenizer."""
     config_file = Path(config_path).resolve()
     project_root = config_file.parents[1]
     config = load_config(config_file)
@@ -119,6 +139,7 @@ def prepare_tokenized_dataset(config_path: str) -> dict[str, Any]:
     output_dir = project_root / config["tokenized_output_root"] / config["selected_baseline_name"]
     output_dir.mkdir(parents=True, exist_ok=True)
 
+    # Train and validation are tokenized separately and saved to separate files.
     train_stats = tokenize_split(
         stories_path=project_root / config["train_text_path"],
         tokenizer_path=tokenizer_path,

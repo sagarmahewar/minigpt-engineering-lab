@@ -18,10 +18,17 @@ from src.tokenizer.tokenizer_utils import (
 
 
 def load_config(config_path: Path) -> dict[str, Any]:
+    """Load tokenizer experiment configuration JSON."""
     return json.loads(config_path.read_text(encoding="utf-8"))
 
 
 def run_tokenizer_experiments(config_path: str) -> dict[str, Any]:
+    """Train and compare multiple tokenizer vocab sizes.
+
+    Important separation rule:
+    - Training always uses train_text_path only.
+    - validation_text_path is used only for evaluation metrics.
+    """
     config_file = Path(config_path).resolve()
     project_root = config_file.parents[1]
     config = load_config(config_file)
@@ -38,6 +45,7 @@ def run_tokenizer_experiments(config_path: str) -> dict[str, Any]:
 
     experiment_results: list[dict[str, Any]] = []
     for experiment in config["tokenizer_experiments"]:
+        # Each experiment trains independently so 4k and 8k are compared fairly.
         tokenizer, training_time_seconds = train_bpe_tokenizer(
             train_file=train_text_path,
             vocab_size=int(experiment["vocab_size"]),
@@ -57,6 +65,7 @@ def run_tokenizer_experiments(config_path: str) -> dict[str, Any]:
             comparison_stories, loaded_tokenizer, add_special_tokens=True
         )
 
+        # Small demonstration text to verify practical encode/decode behavior.
         demo_text = "Hello, MiniGPT!\nLine 2 has number 123 and emoji 🙂."
         demo_ids = encode(demo_text, loaded_tokenizer, add_special_tokens=True)
         demo_decoded = decode(demo_ids, loaded_tokenizer, skip_special_tokens=True)
@@ -80,6 +89,7 @@ def run_tokenizer_experiments(config_path: str) -> dict[str, Any]:
         save_json(result, output_dir / "metrics.json")
         experiment_results.append(result)
 
+    # Simple side-by-side compression summary between requested 4k and 8k settings.
     four_k = next(x for x in experiment_results if x["requested_vocab_size"] == 4000)
     eight_k = next(x for x in experiment_results if x["requested_vocab_size"] == 8000)
     comparison = {

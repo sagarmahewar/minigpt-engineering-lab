@@ -13,6 +13,7 @@ from src.data.dataset_prep import prepare_dataset
 
 
 def parse_args() -> argparse.Namespace:
+    """Parse CLI arguments for Phase 1 dataset preparation."""
     parser = argparse.ArgumentParser(description="Prepare TinyStories train/validation text files.")
     parser.add_argument(
         "--config",
@@ -24,6 +25,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
+    """Run end-to-end Phase 1 dataset preparation and print metadata JSON."""
     args = parse_args()
     metadata = prepare_dataset(args.config)
     print(json.dumps(metadata, indent=2, ensure_ascii=False))

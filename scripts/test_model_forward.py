@@ -15,12 +15,14 @@ from src.model.model_config import GPTModelConfig
 
 
 def select_device() -> torch.device:
+    """Prefer Apple MPS when available, otherwise fall back to CPU."""
     if torch.backends.mps.is_available():
         return torch.device("mps")
     return torch.device("cpu")
 
 
 def main() -> None:
+    """Run a no-training forward pass to validate architecture wiring."""
     config_path = PROJECT_ROOT / "configs/phase3_model_config.json"
     config = GPTModelConfig.from_json_file(config_path)
     device = select_device()
@@ -30,6 +32,7 @@ def main() -> None:
 
     batch_size = 2
     sequence_length = 32
+    # Synthetic token IDs are enough for architecture shape checks in Phase 3.
     input_ids = torch.randint(
         low=0,
         high=config.vocab_size,

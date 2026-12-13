@@ -13,6 +13,7 @@ from src.tokenizer.prepare_tokenized_dataset import prepare_tokenized_dataset
 
 
 def parse_args() -> argparse.Namespace:
+    """Parse CLI arguments for tokenized dataset export."""
     parser = argparse.ArgumentParser(
         description="Tokenize train/validation corpus using selected Phase 2 tokenizer."
     )
@@ -26,6 +27,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
+    """Tokenize train/validation files and print dataset report JSON."""
     args = parse_args()
     report = prepare_tokenized_dataset(args.config)
     print(json.dumps(report, indent=2, ensure_ascii=False))

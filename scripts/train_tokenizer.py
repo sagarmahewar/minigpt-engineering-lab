@@ -13,6 +13,7 @@ from src.tokenizer.train_tokenizer import run_tokenizer_experiments
 
 
 def parse_args() -> argparse.Namespace:
+    """Parse CLI arguments for tokenizer experiment run."""
     parser = argparse.ArgumentParser(description="Train and compare Phase 2 BPE tokenizers.")
     parser.add_argument(
         "--config",
@@ -24,6 +25,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def main() -> None:
+    """Run tokenizer experiments and print full comparison report JSON."""
     args = parse_args()
     report = run_tokenizer_experiments(args.config)
     print(json.dumps(report, indent=2, ensure_ascii=False))
