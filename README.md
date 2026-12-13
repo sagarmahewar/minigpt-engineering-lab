@@ -164,3 +164,15 @@ Interactive:
 ```bash
 python scripts/generate_text.py --interactive
 ```
+
+## Phase 6 evaluation
+
+Run checkpoint evaluation, generation quality analysis, and throughput benchmark:
+
+```bash
+python scripts/evaluate_model.py
+```
+
+Default artifacts:
+- `docs/experiments/phase-6-evaluation-results.json`
+- `docs/experiments/phase-6-evaluation-results.md`
