@@ -126,3 +126,23 @@ Run all tests:
 ```bash
 pytest -q
 ```
+
+## Phase 4 model training
+
+Start training:
+
+```bash
+python scripts/train_model.py --config configs/phase4_training_config.json
+```
+
+Resume from latest checkpoint:
+
+```bash
+python scripts/train_model.py --config configs/phase4_training_config.json --resume-from-latest
+```
+
+Show compact training summary:
+
+```bash
+python scripts/evaluate_training.py
+```

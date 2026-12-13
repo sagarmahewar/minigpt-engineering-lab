@@ -1,0 +1,22 @@
+{
+  "model_config_path": "configs/phase3_model_config.json",
+  "train_npz_path": "data/tokenized/bpe_4k/train_tokens.npz",
+  "validation_npz_path": "data/tokenized/bpe_4k/validation_tokens.npz",
+  "checkpoint_dir": "checkpoints/phase4",
+  "metrics_dir": "experiments/phase4",
+  "context_length": 256,
+  "batch_size": 16,
+  "learning_rate": 0.0003,
+  "weight_decay": 0.01,
+  "gradient_clip_norm": 1.0,
+  "num_epochs": 3,
+  "random_seed": 42,
+  "validate_every_steps": 200,
+  "save_every_steps": 200,
+  "max_validation_batches": null,
+  "max_train_steps_per_epoch": null,
+  "num_workers": 0,
+  "label_ignore_index": -100,
+  "use_mps_if_available": true,
+  "run_smoke_test": true
+}

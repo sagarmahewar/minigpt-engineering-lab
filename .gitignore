@@ -10,4 +10,4 @@ data/processed/
 data/tokenized/
 artifacts/
 checkpoints/
-experiments/
+/experiments/
