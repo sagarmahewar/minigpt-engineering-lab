@@ -14,8 +14,8 @@
       "validation_loss": 3.5835615431467693,
       "validation_perplexity": 36.00153380153707,
       "validation_tokens": 1076353,
-      "validation_duration_seconds": 1.5689041249861475,
-      "validation_tokens_per_second": 686054.0315103726
+      "validation_duration_seconds": 1.6475682919990504,
+      "validation_tokens_per_second": 653297.9574971211
     },
     "training_config_path": "/Users/sagarmahewar/Repos/minigpt-engineering-lab/configs/phase4_training_config.json",
     "validation_dataset_summary": {
@@ -40,8 +40,8 @@
         "full_text": "Once upon a time, there was a little cat named Timmy. Timmy loved to play outside in the forest. One day, Timmy's mom told him to play with his mom. Timmy's mom said, \"I am sorry, Timmy. Let's go to the park.\" Timmy said, \"I'm sorry, Timmy. I'm sorry, Timmy. I'm sorry, Timmy. I'm sorry, Timmy. I'm sorry for you.\" Timmy",
         "prompt_token_count": 11,
         "generated_token_count": 80,
-        "duration_seconds": 0.2781269589904696,
-        "tokens_per_second": 287.6384234393521,
+        "duration_seconds": 0.28370904099938343,
+        "tokens_per_second": 281.9790293541398,
         "stopped_on_eos": false,
         "all_token_ids": [
           1,
@@ -181,8 +181,8 @@
         "full_text": "Once upon a time, there was a little cat named Max. Max wanted to play in the garden. One day, Max found a toy car around the garden, so he saw a big car. He saw that a big bear was a ball behind his car. Max was having so happy. He asked his favorite ball to be a great blanket with them. He didn't wait to take a butterfly. \"I'm sorry, but we can be kind!\" Max got to his tail. As they went to the wind came over to the big tree",
         "prompt_token_count": 11,
         "generated_token_count": 100,
-        "duration_seconds": 0.3339112079993356,
-        "tokens_per_second": 299.4808128758558,
+        "duration_seconds": 0.3529321250025532,
+        "tokens_per_second": 283.3405998370836,
         "stopped_on_eos": false,
         "all_token_ids": [
           1,
@@ -341,8 +341,8 @@
         "full_text": "A young boy went into the forest. He was very happy and he had a big box. He was very happy. He had a big box of the box. He was so happy. He wanted to play with his mom. He asked his mom if he could have a big box. He said, \"I'm sorry, I'm sorry, I'm sorry to be careful. I'm sorry to be careful. I'm sorry",
         "prompt_token_count": 8,
         "generated_token_count": 80,
-        "duration_seconds": 0.26981912498013116,
-        "tokens_per_second": 296.4949204615907,
+        "duration_seconds": 0.2807435409995378,
+        "tokens_per_second": 284.9575798437753,
         "stopped_on_eos": false,
         "all_token_ids": [
           1,
@@ -479,8 +479,8 @@
         "full_text": "A young boy went into the forest. He was so excited! He was so excited to see the park, so he went to play. He heard a big hole in the woods. He stopped, so he was a blue hole. He noticed the boxs and he found a loud noise. But he was so excited! He looked like he heard a beautiful. He saw the kitchen. He was gone. John was going inside. He grabbed his friends and then he knew he wanted to play with it. Tommy put it. He",
         "prompt_token_count": 8,
         "generated_token_count": 100,
-        "duration_seconds": 0.3529864589800127,
-        "tokens_per_second": 283.29698620439814,
+        "duration_seconds": 0.37097920900123427,
+        "tokens_per_second": 269.5568850589341,
         "stopped_on_eos": false,
         "all_token_ids": [
           1,
@@ -636,8 +636,8 @@
         "full_text": "One sunny morning, a little girl discovered a little girl named Lily. She was very excited and she loved to play with her friends. One day, she saw a big tree with her friends. She wanted to play with her friends. She asked her friends, \"I want to play with me. I have to play with you. She said, \"I'm sorry, Lily. I'm sorry, Lily. I'm sorry, Lily",
         "prompt_token_count": 9,
         "generated_token_count": 80,
-        "duration_seconds": 0.26663883301080205,
-        "tokens_per_second": 300.0313161315068,
+        "duration_seconds": 0.31483524999930523,
+        "tokens_per_second": 254.10115290513542,
         "stopped_on_eos": false,
         "all_token_ids": [
           1,
@@ -775,8 +775,8 @@
         "full_text": "One sunny morning, a little girl discovered a little girl who was very yummy. She loved to play outside in the park with her garden. She loved the park and she would put the park. The girl's eyes and play with her toy car in the car. The girl was very happy and she went very beautiful. She noticed something bad! The girl was very careful when she had lots of her dolls. It was a big,.",
         "prompt_token_count": 9,
         "generated_token_count": 81,
-        "duration_seconds": 0.3503304169862531,
-        "tokens_per_second": 231.2102976864222,
+        "duration_seconds": 0.32253149999814923,
+        "tokens_per_second": 251.13826091549134,
         "stopped_on_eos": true,
         "all_token_ids": [
           1,
@@ -914,8 +914,8 @@
         "full_text": "The rabbit was afraid of the dark because it was very happy. It was a big, and it was a big, and it was a big, and it was a little girl. She was so happy that she had a big, she had a big smile. She was so happy that she had a big, but it was very happy. She was so happy that she had a big, and she had a big smile. She was",
         "prompt_token_count": 9,
         "generated_token_count": 80,
-        "duration_seconds": 0.3408428749826271,
-        "tokens_per_second": 234.71225562241145,
+        "duration_seconds": 0.2869017500015616,
+        "tokens_per_second": 278.8411015253987,
         "stopped_on_eos": false,
         "all_token_ids": [
           1,
@@ -1053,8 +1053,8 @@
         "full_text": "The rabbit was afraid of the dark because it would be brave. One day, the little girl was going to the sky. She knew one was so she said it was flying in the sun. She ran to the kitchen and started to catch it. She jumped into the sun and it was the sun, \"Don't eat this, I will be happy to be inside the other animals.\" The girl was so happy and the sun looked at the room. A bird felt a great, she was so happy. She said, \"I'm",
         "prompt_token_count": 9,
         "generated_token_count": 100,
-        "duration_seconds": 0.4551781670015771,
-        "tokens_per_second": 219.69419284482842,
+        "duration_seconds": 0.37975599999845144,
+        "tokens_per_second": 263.32697837666234,
         "stopped_on_eos": false,
         "all_token_ids": [
           1,
@@ -1222,47 +1222,47 @@
     "seed": 1234,
     "warmup": {
       "generated_token_count": 100,
-      "duration_seconds": 0.3417194169887807,
-      "tokens_per_second": 292.6377461403757,
+      "duration_seconds": 0.36799962499935646,
+      "tokens_per_second": 271.7394073436213,
       "stopped_on_eos": false
     },
     "runs": [
       {
         "run_index": 1,
         "generated_token_count": 100,
-        "duration_seconds": 0.33349008299410343,
-        "tokens_per_second": 299.85899161435674,
+        "duration_seconds": 0.43033808300242526,
+        "tokens_per_second": 232.37543677824218,
         "stopped_on_eos": false
       },
       {
         "run_index": 2,
         "generated_token_count": 100,
-        "duration_seconds": 0.33272841601865366,
-        "tokens_per_second": 300.5454153768271,
+        "duration_seconds": 0.4070246250012133,
+        "tokens_per_second": 245.6853808284988,
         "stopped_on_eos": false
       },
       {
         "run_index": 3,
         "generated_token_count": 100,
-        "duration_seconds": 0.33313612500205636,
-        "tokens_per_second": 300.17759256635026,
+        "duration_seconds": 0.32795070899737766,
+        "tokens_per_second": 304.92387196150145,
         "stopped_on_eos": false
       },
       {
         "run_index": 4,
         "generated_token_count": 100,
-        "duration_seconds": 0.33324037501006387,
-        "tokens_per_second": 300.0836858288255,
+        "duration_seconds": 0.32861324999976205,
+        "tokens_per_second": 304.30909283199145,
         "stopped_on_eos": false
       },
       {
         "run_index": 5,
         "generated_token_count": 100,
-        "duration_seconds": 0.33282070799032226,
-        "tokens_per_second": 300.46207342034677,
+        "duration_seconds": 0.3234166250003909,
+        "tokens_per_second": 309.1986999736922,
         "stopped_on_eos": false
       }
     ],
-    "median_tokens_per_second": 300.17759256635026
+    "median_tokens_per_second": 304.30909283199145
   }
 }

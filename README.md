@@ -1,153 +1,104 @@
 # MiniGPT Engineering Lab
 
-Phase-by-phase implementation of a small decoder-only GPT-style language model trained from scratch for learning and experimentation.
+MiniGPT Engineering Lab is a phase-by-phase implementation of a small decoder-only GPT model trained **from scratch** on TinyStories.
 
-## Phase 1 scope
+This project is built for learning and portfolio demonstration:
+- no pretrained LLM weights
+- no paid APIs
+- no hosted inference
+- fully local training, generation, and evaluation
 
-Phase 1 sets up:
+## What this project builds
 
-- project structure
-- local environment checks
-- TinyStories dataset preparation
-- train/validation text corpus export
-- basic tests for dataset pipeline helpers
+The project implements a complete mini language-model pipeline:
+1. TinyStories dataset preparation
+2. Byte-level BPE tokenizer training
+3. Decoder-only GPT architecture in PyTorch
+4. Next-token training with checkpointing
+5. Text generation (greedy and sampling)
+6. Evaluation and benchmarking
 
-Phase 1 explicitly excludes tokenizer training, Transformer architecture, and model training.
+## What the model can and cannot do
 
-## Current local baseline (captured on this machine)
+**Can do:**
+- continue short story prompts in TinyStories-like style
+- run locally on Apple Silicon (MPS) or CPU
+- expose training/evaluation metrics and reproducible experiments
 
-- OS: Darwin 27.2.x (arm64)
-- CPU: Apple M5 Max
-- Memory: 64 GiB
-- Python: 3.11.18 in local `.venv`
-- PyTorch: 2.15.0 (`torch.backends.mps.is_available() == True`)
+**Cannot do:**
+- act as a general-purpose chatbot
+- perform instruction following or tool use
+- provide reliable long-form reasoning or factual QA
 
-## Project structure
+## Current trained baseline
 
-```text
-minigpt-engineering-lab/
-├── checkpoints/
-├── configs/
-├── data/
-│   ├── processed/
-│   └── raw/
-├── docs/
-│   └── learning-notes/
-├── experiments/
-├── scripts/
-├── src/
-│   ├── data/
-│   ├── inference/
-│   ├── model/
-│   ├── tokenizer/
-│   └── training/
-├── tests/
-├── README.md
-└── requirements.txt
+- Dataset: `roneneldan/TinyStories` (subset used in this lab)
+- Tokenizer: Byte-level BPE, vocab size 4,000 (`bpe_4k`)
+- Model size: **1,338,112 parameters**
+- Context length: 256
+- Layers/heads/hidden: 4 layers, 4 heads, 128 embedding dim
+- Trained checkpoint: `checkpoints/phase4/best.pt`
+
+## Architecture overview
+
+```mermaid
+flowchart LR
+    A[TinyStories text] --> B[BPE tokenizer training]
+    B --> C[Tokenized NPZ datasets]
+    C --> D[GPT decoder-only model]
+    D --> E[Next-token training]
+    E --> F[Checkpoint: best.pt]
+    F --> G[Autoregressive generation]
+    F --> H[Validation + quality metrics]
 ```
 
-## Setup
+More detail: `docs/architecture-walkthrough.md` and `docs/gpt-architecture.md`.
 
-Run inside this project directory:
+## End-to-end pipeline commands
+
+### 1) Environment setup
 
 ```bash
+git clone https://github.com/sagarmahewar/minigpt-engineering-lab.git
+cd minigpt-engineering-lab
 python3.11 -m venv .venv
 source .venv/bin/activate
 pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## Environment validation
+### 2) Environment check
 
 ```bash
 python scripts/check_environment.py
 ```
 
-## Dataset preparation
+### 3) Dataset preparation (Phase 1)
 
 ```bash
 python scripts/prepare_dataset.py --config configs/phase1_data_config.json
 ```
 
-Outputs:
-
-- `data/processed/tinystories_phase1/train.txt`
-- `data/processed/tinystories_phase1/validation.txt`
-- `data/processed/tinystories_phase1/dataset_metadata.json`
-
-Current Phase 1 dataset output (from latest run):
-
-- source splits: train=2,119,719 / validation=21,990
-- processed train rows: 49,996 (after empty-text filtering)
-- processed validation rows: 5,000
-- train mean chars: 887.87
-- validation mean chars: 871.89
-
-## Tests
-
-```bash
-pytest -q
-```
-
-## Phase 2 tokenizer training
+### 4) Tokenizer training + tokenized datasets (Phase 2)
 
 ```bash
 python scripts/train_tokenizer.py --config configs/phase2_tokenizer_config.json
-```
-
-Outputs:
-
-- `artifacts/tokenizers/bpe_4k/tokenizer.json`
-- `artifacts/tokenizers/bpe_8k/tokenizer.json`
-- `docs/experiments/phase-2-tokenizer-comparison.json`
-
-Tokenize train/validation with selected baseline tokenizer:
-
-```bash
 python scripts/prepare_tokenized_dataset.py --config configs/phase2_tokenizer_config.json
 ```
 
-Outputs:
-
-- `data/tokenized/bpe_4k/train_tokens.npz`
-- `data/tokenized/bpe_4k/validation_tokens.npz`
-- `data/tokenized/bpe_4k/tokenized_dataset_report.json`
-
-## Phase 3 GPT architecture
-
-Forward-pass check:
+### 5) Model architecture validation (Phase 3)
 
 ```bash
 python scripts/test_model_forward.py
 ```
 
-Run all tests:
-
-```bash
-pytest -q
-```
-
-## Phase 4 model training
-
-Start training:
+### 6) Model training (Phase 4)
 
 ```bash
 python scripts/train_model.py --config configs/phase4_training_config.json
 ```
 
-Resume from latest checkpoint:
-
-```bash
-python scripts/train_model.py --config configs/phase4_training_config.json --resume-from-latest
-```
-
-Show compact training summary:
-
-```bash
-python scripts/evaluate_training.py
-```
-
-## Phase 5 inference and generation
+### 7) Text generation (Phase 5)
 
 Single prompt:
 
@@ -165,14 +116,123 @@ Interactive:
 python scripts/generate_text.py --interactive
 ```
 
-## Phase 6 evaluation
-
-Run checkpoint evaluation, generation quality analysis, and throughput benchmark:
+### 8) Evaluation and benchmarking (Phase 6)
 
 ```bash
 python scripts/evaluate_model.py
 ```
 
-Default artifacts:
-- `docs/experiments/phase-6-evaluation-results.json`
-- `docs/experiments/phase-6-evaluation-results.md`
+## One-command portfolio demo (Phase 7)
+
+If you already have this repo with included tokenizer/checkpoint artifacts, run:
+
+```bash
+python scripts/demo_minigpt.py \
+  --prompt "Once upon a time, there was a little cat"
+```
+
+This command:
+- loads `checkpoints/phase4/best.pt`
+- loads `artifacts/tokenizers/bpe_4k/tokenizer.json`
+- generates continuation text
+- prints decoding settings and performance (tokens/sec)
+
+## Quick-start vs full-rebuild
+
+### Quick-start (skip heavy steps)
+Use this when you want to demo existing trained artifacts:
+1. Install dependencies
+2. Run `python scripts/demo_minigpt.py --prompt "..."`
+3. Optionally run `python scripts/evaluate_model.py`
+
+### Full-rebuild (reproduce all phases)
+Run all pipeline steps from dataset prep through training and evaluation.  
+This takes more time and compute, but reproduces the full engineering journey.
+
+## Hardware and runtime behavior
+
+- Target hardware: Apple Silicon with MPS support (tested on Apple M5 Max, 64 GiB RAM)
+- Device selection:
+  - defaults to MPS when available
+  - falls back to CPU otherwise
+- You can force device in generation/evaluation scripts with `--device cpu|mps`.
+
+## Measured project results
+
+From recorded experiments:
+- Processed dataset size: 49,996 train stories, 5,000 validation stories
+- Validation tokens (4k tokenizer): 1,081,353
+- Phase 4 best validation loss: 3.5836
+- Phase 6 validation perplexity (`exp(loss)`): 36.0015
+- Phase 6 generation throughput median: 304.3091 tokens/sec (MPS benchmark settings)
+- Full test suite status: 38 passed
+
+See `docs/project-results.md` and `docs/experiments/`.
+
+## Text generation examples (actual project outputs)
+
+Prompt: `Once upon a time, there was a little cat`  
+Sampling (temperature 0.8, top-k 40) excerpt:
+
+` named Max. Max wanted to play in the garden. One day, Max found a toy car around the garden, so he saw a big car...`
+
+Prompt: `The rabbit was afraid of the dark because`  
+Greedy excerpt:
+
+` it was very happy. It was a big, and it was a big, and it was a big...`
+
+Full verbatim outputs: `docs/experiments/phase-6-evaluation-results.md`.
+
+## Technology stack
+
+- Python
+- PyTorch
+- Hugging Face Tokenizers
+- Hugging Face Datasets
+- NumPy
+- Matplotlib
+- Pytest
+
+## Project structure
+
+```text
+minigpt-engineering-lab/
+├── artifacts/                     # trained tokenizer artifacts
+├── checkpoints/                   # model checkpoints
+├── configs/                       # phase configs
+├── data/                          # raw/processed/tokenized datasets
+├── docs/                          # phase docs, architecture, results
+├── experiments/                   # training experiment outputs
+├── scripts/                       # runnable entrypoints
+├── src/                           # implementation modules
+│   ├── data/
+│   ├── tokenizer/
+│   ├── model/
+│   ├── training/
+│   ├── inference/
+│   └── evaluation/
+└── tests/                         # unit/integration tests
+```
+
+## Known limitations
+
+- Small model size limits long-range coherence and consistency.
+- Greedy decoding can repeat phrases frequently.
+- Diversity/repetition metrics are useful but do not replace human quality review.
+- This model is for educational and portfolio use, not production chatbot deployment.
+
+## Future possibilities (out of current scope)
+
+- larger model variants while preserving same code architecture
+- longer-context training
+- decoding improvements (for example, repetition penalties)
+- richer evaluation metrics and human evaluation workflow
+
+## Additional documentation
+
+- `docs/project-results.md`
+- `docs/architecture-walkthrough.md`
+- `docs/evaluation.md`
+- `docs/training.md`
+- `docs/inference.md`
+- `docs/phase-7-completion-report.md` (added in Phase 7)

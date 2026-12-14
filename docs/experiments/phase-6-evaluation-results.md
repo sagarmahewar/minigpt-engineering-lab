@@ -9,8 +9,8 @@
 - Validation loss: 3.583562
 - Validation perplexity (`exp(loss)`): 36.001534
 - Validation tokens: 1076353
-- Validation duration (s): 1.5689
-- Validation tokens/sec: 686054.03
+- Validation duration (s): 1.6476
+- Validation tokens/sec: 653297.96
 
 ## Fixed-prompt generations
 
@@ -151,15 +151,15 @@
 - Temperature: 0.8
 - Top-k: 40
 - Max new tokens: 100
-- Warm-up tokens/sec: 292.6377
-- Median tokens/sec over measured runs: 300.1776
+- Warm-up tokens/sec: 271.7394
+- Median tokens/sec over measured runs: 304.3091
 
 Measured runs:
-- Run 1: tokens=100, duration=0.3335s, tokens/sec=299.8590
-- Run 2: tokens=100, duration=0.3327s, tokens/sec=300.5454
-- Run 3: tokens=100, duration=0.3331s, tokens/sec=300.1776
-- Run 4: tokens=100, duration=0.3332s, tokens/sec=300.0837
-- Run 5: tokens=100, duration=0.3328s, tokens/sec=300.4621
+- Run 1: tokens=100, duration=0.4303s, tokens/sec=232.3754
+- Run 2: tokens=100, duration=0.4070s, tokens/sec=245.6854
+- Run 3: tokens=100, duration=0.3280s, tokens/sec=304.9239
+- Run 4: tokens=100, duration=0.3286s, tokens/sec=304.3091
+- Run 5: tokens=100, duration=0.3234s, tokens/sec=309.1987
 
 ## Note on run-to-run speed variation
 
